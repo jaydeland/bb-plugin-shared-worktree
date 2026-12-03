@@ -7,9 +7,18 @@ description: Work safely in a git worktree that other people share, and use the 
 
 The Shared Worktree plugin lets several people (and their agents) edit one git worktree. Each person has a thread. The plugin snapshots local changes, pushes them to a git remote, and merges the changes of the other people into your files.
 
+## When changes are shared
+
+The `syncMode` setting controls this. The default is `turn` ("At turn boundaries").
+
+- In turn mode, the peers' edits arrive between turns, not during a turn. When your turn starts, the plugin pulls their finished work. When your turn ends, the plugin pushes your turn as one batch.
+- In turn mode, your file saves during a turn are not shared until the turn ends. Do not wait for the peers' edits mid-turn.
+- In live mode, every file save is pushed, and the peers' edits can arrive at any time.
+- Run `bb shared-worktree sync` to push and pull on demand.
+
 ## Rules for agents
 
-- Other people can change files while you work. Re-read a file before you edit it.
+- Other people can change files while you work (in live mode) or between your turns (in turn mode). Re-read a file before you edit it.
 - Do not run `resolve` or `rewind` on your own. Ask the user first.
 - Do not edit the plugin's git refs (`refs/shared-worktree/*`).
 - Keep each change small and focused. Small changes merge more easily.
@@ -20,7 +29,7 @@ Run all commands from the thread. Add `--thread <id>` to target another thread. 
 
 - `bb shared-worktree status` shows the session, the people, and any conflicts.
 - `bb shared-worktree log -n 20` shows the latest changes from everyone.
-- `bb shared-worktree sync` syncs with the other people now.
+- `bb shared-worktree sync` syncs (push and pull) with the other people now.
 - `bb shared-worktree checkpoints` lists the saved checkpoints.
 
 User-driven commands (run them only when the user asks):
