@@ -303,7 +303,7 @@ export default async function plugin(bb: BbPluginApi) {
     return true;
   }
 
-  async function syncLocked(threadId: string, push = true): Promise<boolean> {
+  async function syncLocked(threadId: string, push = true, forceKind?: "human" | "agent"): Promise<boolean> {
     const session = activeSession(threadId);
     if (session === null) return false;
     const env = await requireEnv(threadId);
@@ -318,8 +318,8 @@ export default async function plugin(bb: BbPluginApi) {
         lamportFloor: session.lamport,
         lastMerged,
         maxFileKb,
-        kind: selectKind(env.threadStatus === "active"),
-        turn: await currentTurn(threadId),
+        kind: forceKind ?? selectKind(env.threadStatus === "active"),
+        turn: forceKind === "human" ? null : await currentTurn(threadId),
         push,
       },
       { hostId: session.hostId },
@@ -328,11 +328,11 @@ export default async function plugin(bb: BbPluginApi) {
   }
 
   /** Run a sync, track its error, and publish when something changed. */
-  async function syncAndReport(threadId: string, push = true): Promise<void> {
+  async function syncAndReport(threadId: string, push = true, forceKind?: "human" | "agent"): Promise<void> {
     const errorBefore = lastErrors.get(threadId);
     let changed = false;
     try {
-      changed = await withLock(threadId, () => syncLocked(threadId, push));
+      changed = await withLock(threadId, () => syncLocked(threadId, push, forceKind));
       lastErrors.delete(threadId);
     } catch (error) {
       lastErrors.set(threadId, errorText(error));
@@ -765,7 +765,8 @@ export default async function plugin(bb: BbPluginApi) {
     guard("thread.active", async () => {
       await refreshTurn(thread.id);
       // Pull peers' finished turns so the agent starts on the latest tree.
-      if (activeSession(thread.id) !== null) await syncAndReport(thread.id);
+      // Edits made before this turn started are human work, not the agent's.
+      if (activeSession(thread.id) !== null) await syncAndReport(thread.id, true, "human");
       await autoCheckpoint(thread.id, "before");
     }),
   );
