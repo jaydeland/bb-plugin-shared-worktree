@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-shared-worktree",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Share your uncommitted worktree with teammates, see who changed each file, and rewind any agent turn.",
   "keywords": [
     "bb-plugin",
@@ -84,9 +84,9 @@
       "thread-content"
     ],
     "screenshots": [
+      "./screenshots/settings.png",
       "./screenshots/session-panel.png",
-      "./screenshots/share-and-join.png",
-      "./screenshots/settings.png"
+      "./screenshots/share-and-join.png"
     ]
   }
 }
