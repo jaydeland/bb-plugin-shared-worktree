@@ -40,6 +40,8 @@ bb plugin install ./bb-plugin-shared-worktree
 ### Before you start
 
 - Each person needs a clone of the same git repo, and push access to its remote.
+- Each person opens the thread in a BB project for that repo. A thread in a workspace that is not a git repo cannot share or join. Each person uses their own project, and the projects do not need to be linked.
+- The `origin` remote of each clone must point to the same repo. To use a different remote name, change the `remote` plugin setting.
 - Each person installs the plugin in their own BB.
 - The person who joins must commit or stash their uncommitted changes first.
 
