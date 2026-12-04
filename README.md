@@ -12,8 +12,6 @@ A DeltaDB-style shared worktree for bb. Share a thread's live worktree with team
 
 See `docs/DESIGN.md` for the full design.
 
-![A shared session: people, live changes, and checkpoints](screenshots/session-panel.png)
-
 ## Sync modes
 
 Set `syncMode` in the plugin settings.
@@ -39,16 +37,59 @@ bb plugin install ./bb-plugin-shared-worktree
 
 ## Usage
 
-- Open the panel tab "Shared" in a thread. Start a session or paste a join code.
-- Use the CLI:
+### Before you start
+
+- Each person needs a clone of the same git repo, and push access to its remote.
+- Each person installs the plugin in their own BB.
+- The person who joins must commit or stash their uncommitted changes first.
+
+### 1. Share your worktree
+
+Open a thread on the repo and open the **Shared** panel tab. Click **Share this worktree**, or run `bb shared-worktree share`.
+
+![The Shared tab before a session: share, join, and checkpoints](screenshots/share-and-join.png)
+
+### 2. Send the join code
+
+The panel shows a join code such as `swt-q4br6ncdkx`. Click **Copy** and send the code to your teammate.
+
+### 3. Your teammate joins
+
+Your teammate opens a thread on their own clone, pastes the code into **Paste a join code**, and clicks **Join**. They can also run `bb shared-worktree join swt-q4br6ncdkx`.
+
+### 4. Work together
+
+Both of you work as usual, by hand or with your agents. The panel shows:
+
+- **People:** each person in the session and the time of their last sync.
+- **Live changes:** each batch of changes, with who made it, a `human`, `agent`, `rewind`, or `join` tag, the agent's prompt, and the changed files with line counts.
+- **Checkpoints:** a snapshot before and after each agent turn. Click **Save now** to save one yourself.
+
+![A shared session: people, live changes, and checkpoints](screenshots/session-panel.png)
+
+Use **Sync now** to sync at once, **Pause** to stop syncing for a time, and **Leave** to end your part in the session.
+
+### 5. Rewind if you need to
+
+Click **Rewind** on a checkpoint to restore the worktree to it. The plugin saves a safety checkpoint first, so you can undo the rewind. A rewind is shared like any other edit, so it also changes the files of the other people.
+
+### 6. Resolve conflicts
+
+When two people change the same file, the panel shows a conflict. Keep your version or take theirs for each file. You can also run `bb shared-worktree resolve`.
+
+### CLI
 
 ```sh
-bb shared-worktree share     # start a session for this thread
-bb shared-worktree join      # join with a join code
-bb shared-worktree sync      # push and pull now
-bb shared-worktree status    # show peers, head and conflicts
-bb shared-worktree log       # show the batch feed
-bb shared-worktree rewind    # restore a checkpoint
+bb shared-worktree share             # start a session for this thread
+bb shared-worktree join <code>       # join with a join code
+bb shared-worktree status            # show people, head and conflicts
+bb shared-worktree log               # show the latest changes
+bb shared-worktree sync              # push and pull now
+bb shared-worktree resolve           # keep your files or take theirs
+bb shared-worktree checkpoints       # list checkpoints
+bb shared-worktree checkpoint [label]  # save a checkpoint now
+bb shared-worktree rewind <n> --yes  # restore checkpoint n
+bb shared-worktree leave             # leave the session
 ```
 
 ## Limits
