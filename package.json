@@ -85,7 +85,8 @@
     ],
     "screenshots": [
       "./screenshots/session-panel.png",
-      "./screenshots/share-and-join.png"
+      "./screenshots/share-and-join.png",
+      "./screenshots/settings.png"
     ]
   }
 }

@@ -16,6 +16,8 @@ See `docs/DESIGN.md` for the full design.
 
 Set `syncMode` in the plugin settings.
 
+![The plugin settings: Git remote, sync interval, file size limit, sync mode, and checkpoints](screenshots/settings.png)
+
 - **At turn boundaries** (`turn`, the default):
   - When a turn starts, the plugin pulls the finished work of the peers. This sync also pushes human edits made between turns.
   - When a turn ends, the plugin saves the turn as one agent batch, pushes your ref, and pulls the peers.
