@@ -1,6 +1,28 @@
 {
   "name": "bb-plugin-shared-worktree",
   "version": "0.1.0",
+  "description": "Share your uncommitted worktree with teammates, see who changed each file, and rewind any agent turn.",
+  "keywords": [
+    "bb-plugin",
+    "collaboration",
+    "pair-programming",
+    "git",
+    "worktree",
+    "sync",
+    "checkpoints",
+    "rewind"
+  ],
+  "author": "Jason Deland (https://github.com/jaydeland)",
+  "contributors": [
+    {
+      "name": "Juan Carlos Corona Romero",
+      "url": "https://github.com/jccr"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jaydeland/bb-plugin-shared-worktree.git"
+  },
   "type": "module",
   "engines": {
     "bb": ">=0.50",
@@ -8,7 +30,7 @@
   },
   "bb": {
     "name": "Shared Worktree [Experimental]",
-    "description": "Share a thread's live worktree with teammates before anyone commits: synced edits, human/agent attribution, and per-turn rewind.",
+    "description": "Share your uncommitted worktree with teammates, see who changed each file, and rewind any agent turn.",
     "branding": {
       "icon": "Users"
     },
@@ -55,5 +77,15 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test src/engine/*.test.ts src/server/*.test.ts",
     "build": "bb plugin build"
+  },
+  "bbMarketplace": {
+    "category": "code-and-reviews",
+    "secondaryCategories": [
+      "thread-content"
+    ],
+    "screenshots": [
+      "./screenshots/session-panel.png",
+      "./screenshots/share-and-join.png"
+    ]
   }
 }

@@ -12,6 +12,8 @@ A DeltaDB-style shared worktree for bb. Share a thread's live worktree with team
 
 See `docs/DESIGN.md` for the full design.
 
+![A shared session: people, live changes, and checkpoints](screenshots/session-panel.png)
+
 ## Sync modes
 
 Set `syncMode` in the plugin settings.
@@ -29,8 +31,10 @@ Set `syncMode` in the plugin settings.
 
 ## Install
 
+Install it from the BB marketplace, or from a local clone:
+
 ```sh
-bb plugin install ~/dev/bb-plugin-shared-worktree
+bb plugin install ./bb-plugin-shared-worktree
 ```
 
 ## Usage
@@ -61,3 +65,8 @@ bb shared-worktree rewind    # restore a checkpoint
 ```sh
 SW_REMOTE=<empty scratch repo url> node scripts/live-github-test.ts
 ```
+
+## Contributors
+
+- [Jason Deland](https://github.com/jaydeland) (author)
+- [Juan Carlos Corona Romero](https://github.com/jccr), who tested the first two-person session
