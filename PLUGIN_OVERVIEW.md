@@ -20,6 +20,10 @@ By default the plugin syncs at turn boundaries: your edits go out when a turn st
 - A git repository with a remote that every person can push to, and that accepts custom refs (GitHub does).
 - Each person installs the plugin in their own BB.
 
+## Security
+
+Access to the git remote is the only access control. Anyone who can read the repo can read the shared, uncommitted changes, and anyone who can push can write to a session. The join code is not a secret. Files that `.gitignore` covers are not shared, so make sure that secrets such as `.env` files are ignored. The refs stay on the remote until you delete them. Use the plugin on private repos.
+
 This plugin is experimental. Conflicts are file-level, and files above the size limit are not synced.
 
 ## Contributors

@@ -101,6 +101,19 @@ bb shared-worktree leave             # leave the session
 - The remote must accept custom refs under `refs/shared-worktree/`.
 - Files larger than the size limit are skipped.
 
+## Security
+
+The git remote is the only access control. The plugin adds no auth, encryption, or access list of its own.
+
+- Anyone with read access to the repo can read the shared changes. The snapshots are ordinary git objects under `refs/shared-worktree/`.
+- Anyone with push access to the repo can write to a session.
+- The join code is not a secret. It is the session id, and the ref names on the remote show it. Anyone with read access can list sessions with `git ls-remote`.
+- Snapshots include tracked and untracked files, but skip files that `.gitignore` covers. Make sure that secrets such as `.env` files and keys are ignored before you share.
+- Each person writes only their own ref, but git does not enforce this. A person with push access can overwrite another person's ref.
+- The refs stay on the remote after a session ends. To remove them, delete them, for example `git push origin --delete refs/shared-worktree/<sid>/actors/<aid>`.
+
+Use the plugin on private repos. In a public repo, your uncommitted work is public.
+
 ## Test
 
 `scripts/live-github-test.ts` runs two peers against a real remote. Use an empty scratch repo:
