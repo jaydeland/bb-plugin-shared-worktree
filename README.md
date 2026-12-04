@@ -125,4 +125,4 @@ SW_REMOTE=<empty scratch repo url> node scripts/live-github-test.ts
 ## Contributors
 
 - [Jason Deland](https://github.com/jaydeland) (author)
-- [Juan Carlos Corona Romero](https://github.com/jccr), who tested the first two-person session
+- [Juan Carlos Corona Romero](https://github.com/jccr) came up with the idea, based on the DeltaDB project from the Zed editor team. He helped shape the design and tested the first two-person session.

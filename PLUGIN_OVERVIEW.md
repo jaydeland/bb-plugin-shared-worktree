@@ -29,4 +29,4 @@ This plugin is experimental. Conflicts are file-level, and files above the size 
 ## Contributors
 
 - [Jason Deland](https://github.com/jaydeland), author
-- [Juan Carlos Corona Romero](https://github.com/jccr), tested the first two-person session
+- [Juan Carlos Corona Romero](https://github.com/jccr) came up with the idea, based on the DeltaDB project from the Zed editor team. He helped shape the design and tested the first two-person session.
